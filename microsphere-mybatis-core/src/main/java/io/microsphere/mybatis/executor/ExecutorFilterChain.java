@@ -315,7 +315,17 @@ public class ExecutorFilterChain {
                 result = executorFunction.apply(this.executor);
             }
         } catch (Throwable failure) {
-            throw failureHandler.apply(failure);
+            if (failure instanceof Error error) {
+                throw error;
+            }
+            try {
+                throw failureHandler.apply(failure);
+            } catch (RuntimeException handlerFailure) {
+                if (handlerFailure != failure) {
+                    handlerFailure.addSuppressed(failure);
+                }
+                throw handlerFailure;
+            }
         }
         return result;
     }
