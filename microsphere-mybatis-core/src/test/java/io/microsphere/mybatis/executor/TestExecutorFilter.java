@@ -28,7 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * {@link ExecutorFilter} class to test {@link ExecutorFilter} and {@link ExecutorFilterChain}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ExecutorFilter
  * @see ExecutorFilterChain
  * @since 1.0.0

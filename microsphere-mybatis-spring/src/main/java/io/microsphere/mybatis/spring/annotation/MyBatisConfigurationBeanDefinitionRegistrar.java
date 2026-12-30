@@ -43,7 +43,7 @@ import static org.springframework.beans.factory.support.BeanDefinitionBuilder.ge
  * <h3>Example Usage</h3>
  * <pre>{@code
  *   // @MyBatisConfiguration triggers this registrar via
- *   // @Import(MyBatisConfigurationBeanDefintionRegistrar.class).
+ *   // @Import(MyBatisConfigurationBeanDefinitionRegistrar.class).
  *   // It registers a MyBatis {@link Configuration} bean named "configuration".
  *
  *   @MyBatisConfiguration(
@@ -63,7 +63,7 @@ import static org.springframework.beans.factory.support.BeanDefinitionBuilder.ge
  * @see Configuration
  * @since 1.0.0
  */
-class MyBatisConfigurationBeanDefintionRegistrar extends MyBatisImportBeanDefinitionRegistrar<MyBatisConfiguration> {
+class MyBatisConfigurationBeanDefinitionRegistrar extends MyBatisImportBeanDefinitionRegistrar<MyBatisConfiguration> {
 
     /**
      * The Spring Bean name of {@link Configuration}

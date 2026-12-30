@@ -57,7 +57,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 class MyBatisTestUtilsTest {
 
     @Test
-    void testContaints() {
+    void testContains() {
         assertSame("META-INF/mybatis/config.xml", DEFAULT_CONFIG_RESOURCE_NAME);
         assertSame("META-INF/mybatis/empty-config.xml", EMPTY_CONFIG_RESOURCE_NAME);
         assertSame("testing", DEFAULT_ENVIRONMENT_ID);

@@ -40,6 +40,7 @@ import static io.microsphere.reflect.MethodUtils.findMethod;
 import static io.microsphere.util.ArrayUtils.of;
 import static io.microsphere.util.ArrayUtils.ofArray;
 import static java.util.Collections.emptyList;
+import static org.apache.ibatis.executor.Executor.NO_RESULT_HANDLER;
 import static org.apache.ibatis.session.RowBounds.DEFAULT;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -48,7 +49,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /**
  * {@link InterceptingExecutorInterceptor} Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see InterceptingExecutorInterceptor
  * @since 1.0.0
  */
@@ -77,7 +78,7 @@ public class InterceptingExecutorInterceptorTest extends AbstractMapperTest {
                 // test Executor#query
                 runSafely(() -> {
                     MappedStatement ms = getMappedStatement(MS_ID_USER_BY_ID);
-                    executor.query(ms, null, DEFAULT, Executor.NO_RESULT_HANDLER);
+                    executor.query(ms, null, DEFAULT, NO_RESULT_HANDLER);
                 });
 
                 runSafely(() -> {
@@ -85,7 +86,7 @@ public class InterceptingExecutorInterceptorTest extends AbstractMapperTest {
                     BoundSql boundSql = new BoundSql(getConfiguration(), MS_ID_USER_BY_ID, emptyList(), null);
 
                     CacheKey cacheKey = executor.createCacheKey(ms, null, new RowBounds(), boundSql);
-                    executor.query(ms, null, DEFAULT, Executor.NO_RESULT_HANDLER, cacheKey, boundSql);
+                    executor.query(ms, null, DEFAULT, NO_RESULT_HANDLER, cacheKey, boundSql);
                 });
 
                 // test Executor#queryCursor

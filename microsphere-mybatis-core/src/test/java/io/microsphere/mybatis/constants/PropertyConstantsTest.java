@@ -34,7 +34,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class PropertyConstantsTest {
 
     @Test
-    void testtConstants() {
+    void testConstants() {
         assertEquals("microsphere.mybatis", MICROSPHERE_MYBATIS_PROPERTY_NAME_PREFIX);
         assertEquals("true", DEFAULT_MICROSPHERE_MYBATIS_ENABLED);
         assertEquals("microsphere.mybatis.enabled", MICROSPHERE_MYBATIS_ENABLED_PROPERTY_NAME);

@@ -64,17 +64,17 @@ class MyBatisCloudAutoConfigurationIntegrationTest {
     @Test
     public void test() {
         assertTrue(this.hasFeaturesMap.size() > 0);
-        HasFeatures hadFeatures = this.hasFeaturesMap.get("mybatis.features");
-        assertNotNull(hadFeatures);
+        HasFeatures hasFeatures = this.hasFeaturesMap.get("mybatis.features");
+        assertNotNull(hasFeatures);
 
-        hadFeatures = this.hasFeaturesMap.get("mybatis-spring.features");
-        assertNotNull(hadFeatures);
+        hasFeatures = this.hasFeaturesMap.get("mybatis-spring.features");
+        assertNotNull(hasFeatures);
 
-        hadFeatures = this.hasFeaturesMap.get("mybatis-spring-boot-autoconfigure.features");
-        assertNotNull(hadFeatures);
+        hasFeatures = this.hasFeaturesMap.get("mybatis-spring-boot-autoconfigure.features");
+        assertNotNull(hasFeatures);
 
-        hadFeatures = this.hasFeaturesMap.get("microsphere-mybatis-core.features");
-        assertNotNull(hadFeatures);
+        hasFeatures = this.hasFeaturesMap.get("microsphere-mybatis-core.features");
+        assertNotNull(hasFeatures);
 
         assertNotNull(featuresEndpoint.features());
     }

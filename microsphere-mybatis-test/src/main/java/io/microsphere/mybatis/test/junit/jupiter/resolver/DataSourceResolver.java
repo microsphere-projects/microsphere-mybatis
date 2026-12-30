@@ -23,10 +23,10 @@ import org.junit.jupiter.api.extension.ExtensionContext;
 import javax.sql.DataSource;
 
 /**
- * {@link ComponentResolver} for {@link Environment}
+ * {@link ComponentResolver} for {@link DataSource}
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see Environment
+ * @see DataSource
  * @since 1.0.0
  */
 public class DataSourceResolver extends AbstractComponentResolver<DataSource> {

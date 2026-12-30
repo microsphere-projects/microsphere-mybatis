@@ -111,7 +111,7 @@ public interface ComponentResolver<T> {
      *
      * @param extensionContext {@link ExtensionContext}
      * @return the MyBatis component
-     * @throws Exception
+     * @throws Exception if the component cannot be resolved
      */
     default T resolve(ExtensionContext extensionContext) throws Exception {
         return resolve(extensionContext, getComponentType());
@@ -123,7 +123,7 @@ public interface ComponentResolver<T> {
      * @param extensionContext       {@link ExtensionContext}
      * @param requestedComponentType the requested component type
      * @return the MyBatis component
-     * @throws Exception
+     * @throws Exception if the component cannot be resolved
      */
     T resolve(ExtensionContext extensionContext, Class<?> requestedComponentType) throws Exception;
 

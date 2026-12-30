@@ -19,7 +19,7 @@ package io.microsphere.mybatis.test;
 /**
  * {@link AbstractMapperTest} Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see AbstractMapperTest
  * @since 1.0.0
  */

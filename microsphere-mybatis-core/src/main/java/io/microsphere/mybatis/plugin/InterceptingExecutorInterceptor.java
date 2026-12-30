@@ -56,7 +56,7 @@ import static java.util.Collections.addAll;
  *   configuration.addInterceptor(interceptor);
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Interceptor
  * @since 1.0.0
  */

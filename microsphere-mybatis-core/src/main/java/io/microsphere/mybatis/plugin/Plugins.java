@@ -58,7 +58,7 @@ import static java.lang.reflect.Proxy.getInvocationHandler;
  *   Plugin plugin = Plugins.getPlugin(proxy); // non-null Plugin instance
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Plugin
  * @see Intercepts
  * @see Signature
@@ -81,8 +81,8 @@ public abstract class Plugins {
      * Get the {@link Signature} map from the specified {@link Interceptor} that was annotated {@link Intercepts}
      *
      * @param interceptor the {@link Interceptor} that was annotated {@link Intercepts}
-     * @return
-     * @throws PluginException if No {@link Intercepts @Intercepts} annotation was found in interceptor or
+     * @return the {@link Signature} map
+     * @throws PluginException if no {@link Intercepts @Intercepts} annotation was found in interceptor or
      *                         no {@link Signature @Signature} was found in the {@link Intercepts @Intercepts}
      * @see Plugin#getSignatureMap(Interceptor)
      */
@@ -94,8 +94,8 @@ public abstract class Plugins {
      * Get the {@link Signature} map from the specified {@link Interceptor} that was annotated {@link Intercepts}
      *
      * @param interceptorClass the {@link Interceptor} that was annotated {@link Intercepts}
-     * @return
-     * @throws PluginException if No {@link Intercepts @Intercepts} annotation was found in interceptorClass or
+     * @return the {@link Signature} map
+     * @throws PluginException if no {@link Intercepts @Intercepts} annotation was found in interceptorClass or
      *                         no {@link Signature @Signature} was found in the {@link Intercepts @Intercepts}
      * @see Plugin#getSignatureMap(Interceptor)
      */

@@ -52,7 +52,7 @@ import static io.microsphere.util.Assert.assertNotNull;
  *       Executor.NO_RESULT_HANDLER);
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Executor
  * @see ExecutorInterceptor
  * @since 1.0.0
