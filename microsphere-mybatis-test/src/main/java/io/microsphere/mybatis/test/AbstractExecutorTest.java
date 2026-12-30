@@ -26,12 +26,13 @@ import org.junit.jupiter.api.Test;
 import java.sql.SQLException;
 import java.util.List;
 
+import static org.apache.ibatis.executor.Executor.NO_RESULT_HANDLER;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Abstract Test for MyBatis {@link Executor}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see #testExecutor()
  * @since 1.0.0
  */
@@ -57,7 +58,7 @@ public abstract class AbstractExecutorTest extends AbstractSqlSessionTest {
 
         // Test query
         ms = configuration.getMappedStatement(MS_ID_USER_BY_ID);
-        List<User> users = executor.query(ms, user.getId(), new RowBounds(), Executor.NO_RESULT_HANDLER);
+        List<User> users = executor.query(ms, user.getId(), new RowBounds(), NO_RESULT_HANDLER);
         assertEquals(1, users.size());
         assertEquals(users.get(0), user);
     }

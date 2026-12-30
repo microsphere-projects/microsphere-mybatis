@@ -22,7 +22,7 @@ import org.apache.ibatis.plugin.Invocation;
 /**
  * No-Operation {@link Interceptor}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Interceptor
  * @since 1.0.0
  */

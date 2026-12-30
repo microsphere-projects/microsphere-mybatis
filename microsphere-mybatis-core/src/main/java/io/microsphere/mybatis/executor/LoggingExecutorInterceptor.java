@@ -34,7 +34,7 @@ import java.util.List;
 import static io.microsphere.logging.LoggerFactory.getLogger;
 
 /**
- * {@link InterceptingExecutor} for Logging with debug level
+ * {@link ExecutorInterceptor} for Logging with debug level
  *
  * <h3>Example Usage</h3>
  * <pre>{@code
@@ -45,7 +45,7 @@ import static io.microsphere.logging.LoggerFactory.getLogger;
  *   configuration.addInterceptor(plugin);
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see InterceptingExecutor
  * @since 1.0.0
  */
@@ -55,12 +55,12 @@ public class LoggingExecutorInterceptor implements ExecutorInterceptor {
 
     @Override
     public void beforeUpdate(InterceptorContext<Executor> context, MappedStatement ms, Object parameter) {
-        logger.debug("beforeUpdate() : {} , {} , {}", context, parameter, ms, parameter);
+        logger.debug("beforeUpdate() : {} , {} , {}", context, ms, parameter);
     }
 
     @Override
     public void afterUpdate(InterceptorContext<Executor> context, MappedStatement ms, Object parameter, @Nullable Integer result, @Nullable SQLException failure) {
-        logger.debug("afterUpdate() : {} , {} , {} , {}", context, ms, parameter, result, failure);
+        logger.debug("afterUpdate() : {} , {} , {} , {} , {}", context, ms, parameter, result, failure);
     }
 
     @Override
@@ -72,7 +72,7 @@ public class LoggingExecutorInterceptor implements ExecutorInterceptor {
     @Override
     public <E> void afterQuery(InterceptorContext<Executor> context, MappedStatement ms, Object parameter, RowBounds rowBounds,
                                ResultHandler resultHandler, @Nullable CacheKey cacheKey, @Nullable BoundSql boundSql, @Nullable List<E> result, @Nullable SQLException failure) {
-        logger.debug("afterQuery() : {} , {} , {} , {} , {} , {} , {} , {}", context, ms, parameter, rowBounds, resultHandler, cacheKey, boundSql, result, failure);
+        logger.debug("afterQuery() : {} , {} , {} , {} , {} , {} , {} , {} , {}", context, ms, parameter, rowBounds, resultHandler, cacheKey, boundSql, result, failure);
     }
 
     @Override
@@ -83,7 +83,7 @@ public class LoggingExecutorInterceptor implements ExecutorInterceptor {
     @Override
     public <E> void afterQueryCursor(InterceptorContext<Executor> context, MappedStatement ms, Object parameter, RowBounds rowBounds,
                                      @Nullable Cursor<E> result, @Nullable SQLException failure) {
-        logger.debug("afterQueryCursor() : {} , {} , {} , {} , {}", context, parameter, ms, parameter, rowBounds, result, failure);
+        logger.debug("afterQueryCursor() : {} , {} , {} , {} , {} , {}", context, ms, parameter, rowBounds, result, failure);
     }
 
     @Override
@@ -93,7 +93,7 @@ public class LoggingExecutorInterceptor implements ExecutorInterceptor {
 
     @Override
     public void afterCommit(InterceptorContext<Executor> context, boolean required, @Nullable SQLException failure) {
-        logger.debug("afterCommit() : {} , {}", context, required, failure);
+        logger.debug("afterCommit() : {} , {} , {}", context, required, failure);
     }
 
     @Override
@@ -103,7 +103,7 @@ public class LoggingExecutorInterceptor implements ExecutorInterceptor {
 
     @Override
     public void afterRollback(InterceptorContext<Executor> context, boolean required, @Nullable SQLException failure) {
-        logger.debug("afterRollback() : {} , {}", context, required, failure);
+        logger.debug("afterRollback() : {} , {} , {}", context, required, failure);
     }
 
     @Override
@@ -113,7 +113,7 @@ public class LoggingExecutorInterceptor implements ExecutorInterceptor {
 
     @Override
     public void afterGetTransaction(InterceptorContext<Executor> context, @Nullable Throwable failure) {
-        logger.debug("afterGetTransaction() : {}", context, failure);
+        logger.debug("afterGetTransaction() : {} , {}", context, failure);
     }
 
     @Override
@@ -123,7 +123,7 @@ public class LoggingExecutorInterceptor implements ExecutorInterceptor {
 
     @Override
     public void afterCreateCacheKey(InterceptorContext<Executor> context, MappedStatement ms, Object parameterObject, RowBounds rowBounds, BoundSql boundSql, @Nullable CacheKey key, @Nullable Throwable failure) {
-        logger.debug("afterCreateCacheKey() : {} , {} , {} , {} , {}", context, ms, parameterObject, rowBounds, boundSql, key, failure);
+        logger.debug("afterCreateCacheKey() : {} , {} , {} , {} , {} , {} , {}", context, ms, parameterObject, rowBounds, boundSql, key, failure);
     }
 
     @Override
@@ -133,7 +133,7 @@ public class LoggingExecutorInterceptor implements ExecutorInterceptor {
 
     @Override
     public void afterDeferLoad(InterceptorContext<Executor> context, MappedStatement ms, MetaObject resultObject, String property, CacheKey key, Class<?> targetType, @Nullable Throwable failure) {
-        logger.debug("afterDeferLoad() : {} , {} , {} , {} , {} , {}", context, resultObject, property, key, targetType, failure);
+        logger.debug("afterDeferLoad() : {} , {} , {} , {} , {} , {} , {}", context, ms, resultObject, property, key, targetType, failure);
     }
 
     @Override

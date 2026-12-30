@@ -10,7 +10,7 @@
 ```mermaid
 graph TD
     EM["@EnableMyBatis"] -->|@Import| MBDR[MyBatisBeanDefinitionRegistrar]
-    EMC["@MyBatisConfiguration"] -->|@Import| MCBDR[MyBatisConfigurationBeanDefintionRegistrar]
+    EMC["@MyBatisConfiguration"] -->|@Import| MCBDR[MyBatisConfigurationBeanDefinitionRegistrar]
     EME["@EnableMyBatisExtension"] -->|@Import| MEIBDR[MyBatisExtensionBeanDefinitionRegistrar]
     BASE[MyBatisImportBeanDefinitionRegistrar<A extends Annotation>\n包私有抽象基类] --> MBDR & MCBDR & MEIBDR
     ABC["AnnotatedBeanCapableImportBeanDefinitionRegistrar\n（来自 microsphere-spring-context）"] --> BASE
@@ -51,9 +51,9 @@ graph TD
 `(sqlSessionFactory 引用, executorType)` 注册。`checkConfigLocation=true` 会在**注册期间**
 断言资源存在，在任何 bean 实例化之前快速失败。
 
-### 3. `MyBatisConfigurationBeanDefintionRegistrar`（`@MyBatisConfiguration`）
+### 3. `MyBatisConfigurationBeanDefinitionRegistrar`（`@MyBatisConfiguration`）
 
-（类名含历史拼写错误 "Defintion"；包私有，不面向用户。）
+（包私有，不面向用户。）
 把约 34 个注解属性机械拷贝到 `Configuration` bean 定义上，附三处转换：
 `lazyLoadTriggerMethods` `String[]`→`Set`、`variables` `String[]`→`Properties`、
 `proxyFactory` `Class`→ **实例**（用 `RuntimeBeanValue` 会失败；实例化修复随 0.2.15 发布，

@@ -51,7 +51,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 import static org.apache.ibatis.session.ExecutorType.SIMPLE;
 
 /**
- * Enables Spring's annotation-driven MyBatis capability, similar to the offical
+ * Enables Spring's annotation-driven MyBatis capability, similar to the official
  * <a href="https://mybatis.org/spring-boot-starter/mybatis-spring-boot-autoconfigure/#Configuration">MyBatis Spring Boot Starter</a>
  *
  * <h3>Example Usage</h3>
@@ -105,7 +105,7 @@ public @interface EnableMyBatis {
      * Location of MyBatis xml config file, for example,
      * {@code "classpath:/com/acme/config.xml"}
      *
-     * @return the empty string as default.If the value is blank, it indicates primary bean of {@link Configuration}
+     * @return the empty string as default. If the value is blank, it indicates primary bean of {@link Configuration}
      * will be applied. (the placeholders in the value will be resolved)
      * @see SqlSessionFactoryBean#setConfigLocation(Resource)
      * @see SqlSessionFactoryBean#setConfiguration(Configuration)
@@ -120,10 +120,10 @@ public @interface EnableMyBatis {
     boolean checkConfigLocation() default false;
 
     /**
-     * Locations of Mapper xml config file, for example, {@code "classpath*:/com/acme/mapper/*.xml"} or
+     * Locations of Mapper XML config files, for example, {@code "classpath*:/com/acme/mapper/*.xml"} or
      * {@code "file:/path/to/mapper.xml"}.
      *
-     * @return empty array as default. (the placeholders in each elements' value will be resolved)
+     * @return empty array as default. (the placeholders in each element's value will be resolved)
      * @see SqlSessionFactoryBean#setMapperLocations(Resource...)
      */
     String[] mapperLocations() default {};
@@ -131,14 +131,14 @@ public @interface EnableMyBatis {
     /**
      * Packages to search for type aliases. (Package delimiters are “,; \t\n”)
      *
-     * @return empty array as default. (the placeholders in each elements' value will be resolved)
+     * @return empty array as default. (the placeholders in each element's value will be resolved)
      * @see SqlSessionFactoryBean#setTypeAliasesPackage(String)
      */
     String[] typeAliasesPackage() default {};
 
     /**
-     * The super class for filtering type alias. If this not specifies, the MyBatis deal as type alias all classes that
-     * searched from {@link #typeAliasesPackage()}.
+     * The super class for filtering type aliases. If this is not specified, MyBatis treats all classes searched from
+     * {@link #typeAliasesPackage()} as type aliases.
      *
      * @return {@link Object} as default
      * @see SqlSessionFactoryBean#setTypeAliasesSuperType(Class)
@@ -148,7 +148,7 @@ public @interface EnableMyBatis {
     /**
      * Packages to search for type handlers. (Package delimiters are “,; \t\n”)
      *
-     * @return empty array as default. (the placeholders in each elements' value will be resolved)
+     * @return empty array as default. (the placeholders in each element's value will be resolved)
      * @see SqlSessionFactoryBean#setTypeHandlersPackage(String)
      */
     String[] typeHandlersPackage() default {};
@@ -178,17 +178,17 @@ public @interface EnableMyBatis {
     Class<? extends LanguageDriver> defaultScriptingLanguageDriver() default LanguageDriver.class;
 
     /**
-     * Externalized properties for MyBatis configuration. Specified properties can be used as placeholder on MyBatis config file and Mapper file.
-     * For detail see the <a href="https://mybatis.org/mybatis-3/configuration.html#properties">MyBatis reference page</a>.
+     * Externalized properties for MyBatis configuration. Specified properties can be used as placeholders in the MyBatis config file and mapper file.
+     * For details, see the <a href="https://mybatis.org/mybatis-3/configuration.html#properties">MyBatis reference page</a>.
      *
-     * @return empty array as default. (the placeholders in each elements' value will be resolved)
+     * @return empty array as default. (the placeholders in each element's value will be resolved)
      * @see SqlSessionFactoryBean#setConfigurationProperties(Properties)
      */
     String[] configurationProperties() default {};
 
     /**
      * Indicates the externalized properties for MyBatis configuration importing Spring {@link PropertySources}.
-     * The properties from {@link #configurationProperties()} method will overrides the Spring {@link PropertySources}
+     * The properties from {@link #configurationProperties()} method will override the Spring {@link PropertySources}
      * if present.
      *
      * @return <code>false</code> as default.
@@ -202,7 +202,7 @@ public @interface EnableMyBatis {
      *
      * @return the {@link StringUtils#EMPTY_STRING empty string} as default.
      * If the value is {@link StringUtils#isBlank(String) blank}, indicates no bean specified.
-     * If the value is {@link SymbolConstants#WILDCARD "*"}, the primray bean will be applied.
+     * If the value is {@link SymbolConstants#WILDCARD "*"}, the primary bean will be applied.
      * (the placeholders in the value will be resolved)
      * @see SqlSessionFactoryBean#setObjectWrapperFactory(ObjectWrapperFactory)
      * @see ObjectWrapperFactory
@@ -227,7 +227,7 @@ public @interface EnableMyBatis {
      *
      * @return the {@link StringUtils#EMPTY_STRING empty string} as default.
      * If the value is {@link StringUtils#isBlank(String) blank}, indicates no bean specified.
-     * If the value is {@link SymbolConstants#WILDCARD "*"}, the primray bean will be applied.
+     * If the value is {@link SymbolConstants#WILDCARD "*"}, the primary bean will be applied.
      * (the placeholders in the value will be resolved)
      * @see SqlSessionFactoryBean#setCache(Cache)
      * @see Cache
@@ -239,8 +239,8 @@ public @interface EnableMyBatis {
      * The Spring Bean names of {@link Interceptor} as plugins
      *
      * @return the {@link SymbolConstants#WILDCARD "*"} as default, indicates all beans will be applied.
-     * If the value is empty string array(incluing the {@link StringUtils#isBlank(String) blank} string element),
-     * it indicates no bean specified. (the placeholders in each elements' value will be resolved)
+     * If the value is an empty string array (including the {@link StringUtils#isBlank(String) blank} string element),
+     * it indicates no bean specified. (the placeholders in each element's value will be resolved)
      * @see SqlSessionFactoryBean#setPlugins(Interceptor...)
      * @see Interceptor
      * @since MyBatis Spring 1.0.1
@@ -251,8 +251,8 @@ public @interface EnableMyBatis {
      * The Spring Bean names of {@link TypeHandler}
      *
      * @return the {@link SymbolConstants#WILDCARD "*"} as default, indicates all beans will be applied.
-     * If the value is empty string array(incluing the {@link StringUtils#isBlank(String) blank} string element),
-     * it indicates no bean specified. (the placeholders in each elements' value will be resolved)
+     * If the value is an empty string array (including the {@link StringUtils#isBlank(String) blank} string element),
+     * it indicates no bean specified. (the placeholders in each element's value will be resolved)
      * @see SqlSessionFactoryBean#setTypeHandlers(TypeHandler...)
      * @see TypeHandler
      * @since MyBatis Spring 1.0.1
@@ -263,8 +263,8 @@ public @interface EnableMyBatis {
      * The Spring Bean names of {@link LanguageDriver}
      *
      * @return the {@link SymbolConstants#WILDCARD "*"} as default, indicates all beans will be applied.
-     * If the value is empty string array(incluing the {@link StringUtils#isBlank(String) blank} string element),
-     * it indicates no bean specified. (the placeholders in each elements' value will be resolved)
+     * If the value is an empty string array (including the {@link StringUtils#isBlank(String) blank} string element),
+     * it indicates no bean specified. (the placeholders in each element's value will be resolved)
      * @see SqlSessionFactoryBean#setScriptingLanguageDrivers(LanguageDriver...)
      * @see LanguageDriver
      * @since MyBatis Spring 2.0.2

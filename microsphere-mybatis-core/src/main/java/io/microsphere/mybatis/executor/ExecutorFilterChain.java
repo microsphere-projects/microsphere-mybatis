@@ -57,7 +57,7 @@ import static io.microsphere.util.ExceptionUtils.wrap;
  *   int rows = chain.update(mappedStatement, parameter);
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Executor
  * @since 1.0.0
  */
@@ -353,7 +353,7 @@ public class ExecutorFilterChain {
     /**
      * Get the size of {@link ExecutorFilter filters}
      *
-     * @return positive integer(exclude 0)
+     * @return positive integer (excludes 0)
      */
     public int getSize() {
         return this.size;
@@ -362,7 +362,7 @@ public class ExecutorFilterChain {
     /**
      * Get the current position of {@link ExecutorFilter filters}
      *
-     * @return positive integer(include 0)
+     * @return non-negative integer (includes 0)
      */
     public int getPosition() {
         return this.position;

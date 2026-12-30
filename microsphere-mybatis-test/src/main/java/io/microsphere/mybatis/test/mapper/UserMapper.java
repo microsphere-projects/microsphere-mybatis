@@ -21,7 +21,7 @@ import io.microsphere.mybatis.test.entity.User;
 /**
  * MyBatis Mapper for {@link User}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see User
  * @since 1.0.0
  */

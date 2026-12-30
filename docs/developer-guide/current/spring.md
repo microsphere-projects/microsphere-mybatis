@@ -11,7 +11,7 @@ Spring `BeanDefinition`s — no beans are instantiated at parse time.
 ```mermaid
 graph TD
     EM["@EnableMyBatis"] -->|@Import| MBDR[MyBatisBeanDefinitionRegistrar]
-    EMC["@MyBatisConfiguration"] -->|@Import| MCBDR[MyBatisConfigurationBeanDefintionRegistrar]
+    EMC["@MyBatisConfiguration"] -->|@Import| MCBDR[MyBatisConfigurationBeanDefinitionRegistrar]
     EME["@EnableMyBatisExtension"] -->|@Import| MEIBDR[MyBatisExtensionBeanDefinitionRegistrar]
     BASE[MyBatisImportBeanDefinitionRegistrar<A extends Annotation>\npackage-private abstract base] --> MBDR & MCBDR & MEIBDR
     ABC["AnnotatedBeanCapableImportBeanDefinitionRegistrar\n(from microsphere-spring-context)"] --> BASE
@@ -54,9 +54,9 @@ instead — this is the `@MyBatisConfiguration` ↔ `@EnableMyBatis` interlock.
 `checkConfigLocation=true` asserts resource existence **during registration**, failing fast
 before any bean instantiation.
 
-### 3. `MyBatisConfigurationBeanDefintionRegistrar` (`@MyBatisConfiguration`)
+### 3. `MyBatisConfigurationBeanDefinitionRegistrar` (`@MyBatisConfiguration`)
 
-(Class name contains a historical typo "Defintion"; package-private, not user-facing.)
+(Package-private, not user-facing.)
 Mechanical copy of ~34 annotation attributes onto a `Configuration` bean definition with three
 conversions: `lazyLoadTriggerMethods` `String[]`→`Set`, `variables` `String[]`→`Properties`,
 and `proxyFactory` `Class`→ **instance** (a `RuntimeBeanValue` would fail; instantiation fix

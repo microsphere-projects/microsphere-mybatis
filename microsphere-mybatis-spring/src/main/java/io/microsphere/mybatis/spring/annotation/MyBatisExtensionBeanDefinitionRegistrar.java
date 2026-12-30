@@ -120,7 +120,7 @@ public class MyBatisExtensionBeanDefinitionRegistrar extends MyBatisImportBeanDe
     }
 
     /**
-     * Register the {@link BeanDefinition} of {@link InterceptingExecutorInterceptor} if Any {@link ExecutorFilter}  or
+     * Register the {@link BeanDefinition} of {@link InterceptingExecutorInterceptor} if any {@link ExecutorFilter} or
      * {@link ExecutorInterceptor} bean is present.
      *
      * @param registry {@link BeanDefinitionRegistry}

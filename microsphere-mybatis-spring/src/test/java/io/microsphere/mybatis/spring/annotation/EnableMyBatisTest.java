@@ -102,11 +102,11 @@ class EnableMyBatisTest {
     }
 
     @Test
-    void testConfigurationPropetiesConfig() {
-        testInSpringContainer(EnableMyBatisTest::assertTest, ConfigurationPropetiesConfig.class);
-        testInSpringContainer(EnableMyBatisTest::assertTest, ConfigurationPropetiesConfig2.class);
+    void testConfigurationPropertiesConfig() {
+        testInSpringContainer(EnableMyBatisTest::assertTest, ConfigurationPropertiesConfig.class);
+        testInSpringContainer(EnableMyBatisTest::assertTest, ConfigurationPropertiesConfig2.class);
         assertThrows(IllegalArgumentException.class, () -> {
-            new AnnotationConfigApplicationContext(InvaidConfigurationPropetiesConfig.class);
+            new AnnotationConfigApplicationContext(InvalidConfigurationPropertiesConfig.class);
         });
     }
 
@@ -227,7 +227,7 @@ class EnableMyBatisTest {
             HardCodeDataSourceConfiguration.class,
             MyBatisDataBaseTestConfiguration.class
     })
-    static class ConfigurationPropetiesConfig {
+    static class ConfigurationPropertiesConfig {
     }
 
     @EnableMyBatis(
@@ -245,14 +245,14 @@ class EnableMyBatisTest {
             HardCodeDataSourceConfiguration.class,
             MyBatisDataBaseTestConfiguration.class
     })
-    static class ConfigurationPropetiesConfig2 {
+    static class ConfigurationPropertiesConfig2 {
     }
 
     @EnableMyBatis(
             configLocation = EMPTY_CONFIG_RESOURCE_NAME,
             configurationProperties = {"a"}
     )
-    static class InvaidConfigurationPropetiesConfig {
+    static class InvalidConfigurationPropertiesConfig {
     }
 
     @EnableMyBatis(

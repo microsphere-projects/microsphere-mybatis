@@ -47,7 +47,7 @@ import org.springframework.core.type.AnnotationMetadata;
 import javax.sql.DataSource;
 import java.util.Properties;
 
-import static io.microsphere.mybatis.spring.annotation.MyBatisConfigurationBeanDefintionRegistrar.CONFIGURATION_BEAN_NAME;
+import static io.microsphere.mybatis.spring.annotation.MyBatisConfigurationBeanDefinitionRegistrar.CONFIGURATION_BEAN_NAME;
 import static io.microsphere.spring.core.env.PropertySourcesUtils.getPropertyNames;
 import static io.microsphere.text.FormatUtils.format;
 import static io.microsphere.util.Assert.assertTrue;
@@ -65,7 +65,7 @@ import static org.springframework.beans.factory.support.BeanDefinitionBuilder.ge
  *   @EnableMyBatis
  *   @Configuration
  *   public class AppConfig {
- *       // SqlSessionFactory  bean name: "sqlSessionFactory"
+ *       // SqlSessionFactory bean name: "sqlSessionFactory"
  *       // SqlSessionTemplate bean name: "sqlSessionTemplate"
  *   }
  * }</pre>
@@ -113,7 +113,7 @@ public class MyBatisBeanDefinitionRegistrar extends MyBatisImportBeanDefinitionR
     }
 
     /**
-     * Register the {@link BeanDefinition} of {@link SqlSessionFactoryBean} if absent
+     * Register the {@link BeanDefinition} of {@link SqlSessionTemplate} if absent
      *
      * @param attributes {@link AnnotationAttributes}
      * @param registry   {@link BeanDefinitionRegistry}

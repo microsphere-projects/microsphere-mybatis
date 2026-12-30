@@ -31,7 +31,7 @@ import java.util.List;
 /**
  * {@link ExecutorFilter} class throws the errors.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ExecutorFilter
  * @since 1.0.0
  */

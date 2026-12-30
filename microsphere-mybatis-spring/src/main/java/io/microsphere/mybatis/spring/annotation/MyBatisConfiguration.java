@@ -52,7 +52,7 @@ import static org.apache.ibatis.session.LocalCacheScope.SESSION;
 import static org.apache.ibatis.type.JdbcType.OTHER;
 
 /**
- * The annotation for mybatis core modules' configuration properties, which cannot be used at the same time with the
+ * The annotation for MyBatis core module's configuration properties, which cannot be used at the same time with the
  * {@link EnableMyBatis#configLocation()}.
  *
  * <h3>Example Usage</h3>
@@ -79,7 +79,7 @@ import static org.apache.ibatis.type.JdbcType.OTHER;
 @Target(TYPE)
 @Documented
 @Inherited
-@Import(MyBatisConfigurationBeanDefintionRegistrar.class)
+@Import(MyBatisConfigurationBeanDefinitionRegistrar.class)
 public @interface MyBatisConfiguration {
 
     /**
@@ -173,7 +173,7 @@ public @interface MyBatisConfiguration {
     int defaultStatementTimeout() default -1;
 
     /**
-     * Sets the driver a hint as to control fetching size for return results. This parameter value can be override by a
+     * Sets the driver a hint as to control fetching size for return results. This parameter value can be overridden by a
      * query setting.
      *
      * @return <code>-1</code> as default, indicates no fetch size specified
@@ -183,7 +183,7 @@ public @interface MyBatisConfiguration {
     int defaultFetchSize() default -1;
 
     /**
-     * Specifies a scroll strategy when omit it per statement settings.
+     * Specifies a scroll strategy when omitted per statement settings.
      *
      * @return {@link ResultSetType#DEFAULT DEFAULT} as default.
      * @see Configuration#setDefaultResultSetType(ResultSetType)
@@ -192,7 +192,7 @@ public @interface MyBatisConfiguration {
     ResultSetType defaultResultSetType() default DEFAULT;
 
     /**
-     * Allows using RowBounds on nested statements. If allow, set the false.
+     * Allows using RowBounds on nested statements. If allowed, set this to false.
      *
      * @return <code>false</code> as default.
      * @see Configuration#setSafeRowBoundsEnabled(boolean)
@@ -200,7 +200,7 @@ public @interface MyBatisConfiguration {
     boolean safeRowBoundsEnabled() default false;
 
     /**
-     * Allows using ResultHandler on nested statements. If allow, set the false.
+     * Allows using ResultHandler on nested statements. If allowed, set this to false.
      *
      * @return <code>true</code> as default.
      * @see Configuration#setSafeResultHandlerEnabled(boolean)
@@ -246,7 +246,7 @@ public @interface MyBatisConfiguration {
     /**
      * Specifies the language used by default for dynamic SQL generation.
      *
-     * @return the {@link Class} of {@link XMLLanguageDriver} as default, indicates no speicifed class.
+     * @return the {@link Class} of {@link XMLLanguageDriver} as default, indicates no specified class.
      * @see Configuration#setDefaultScriptingLanguage(Class)
      */
     Class<? extends LanguageDriver> defaultScriptingLanguage() default XMLLanguageDriver.class;
@@ -254,7 +254,7 @@ public @interface MyBatisConfiguration {
     /**
      * Specifies the TypeHandler used by default for Enum.
      *
-     * @return the {@link Class} of {@link EnumTypeHandler} as default, indicates no speicifed class.
+     * @return the {@link Class} of {@link EnumTypeHandler} as default, indicates no specified class.
      * @see Configuration#setDefaultEnumTypeHandler(Class)
      * @since MyBatis 3.4.5
      */
@@ -341,8 +341,8 @@ public @interface MyBatisConfiguration {
     boolean shrinkWhitespacesInSql() default false;
 
     /**
-     * Specifies an sql provider class that holds provider method. This class apply to the type(or value) attribute on
-     * sql provider annotation(e.g. @SelectProvider), when these attribute was omitted.
+     * Specifies a SQL provider class that holds provider methods. This class applies to the type (or value) attribute on
+     * SQL provider annotations (e.g. @SelectProvider), when these attributes are omitted.
      *
      * @return the {@link Class} of {@link Object} as default, indicates no class specified.
      * @see Configuration#setDefaultSqlProviderType(Class)
@@ -371,13 +371,13 @@ public @interface MyBatisConfiguration {
     /**
      * Specify any configuration variables.
      *
-     * @return the empty array as default, indicates no {@link Properties} speicified
+     * @return the empty array as default, indicates no {@link Properties} specified
      * @see Configuration#setVariables(Properties)
      */
     String[] variables() default {};
 
     /**
-     * Specifies the database identify value for switching query to use.
+     * Specifies the database identity value for switching query to use.
      *
      * @return the empty string as default, indicates no database ID specified
      * @see Configuration#setDatabaseId(String)
