@@ -36,7 +36,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
  * {@link MyBatisRuntime} annotation is used in conjunction with the {@link MyBatisTest} annotation to inject one of
- * MyBatis's runtime component into test class fields or method parameters, the injection supports are as below:
+ * MyBatis's runtime components into test class fields or method parameters. The supported injection targets are as below:
  *
  * <table>
  *     <tr>

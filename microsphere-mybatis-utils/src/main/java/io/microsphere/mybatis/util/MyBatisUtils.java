@@ -72,7 +72,7 @@ public abstract class MyBatisUtils {
      *
      * @param propertiesResource the resource of MyBatis Properties
      * @return non-null
-     * @throws IOException
+     * @throws IOException if the resource cannot be read
      */
     @Nonnull
     public static Properties loadProperties(String propertiesResource) throws IOException {
@@ -88,7 +88,7 @@ public abstract class MyBatisUtils {
      *
      * @param configResource the resource of MyBatis Configuration
      * @return non-null
-     * @throws IOException
+     * @throws IOException if the configuration resource cannot be read
      */
     @Nonnull
     public static Configuration getConfiguration(String configResource) throws IOException {
@@ -101,7 +101,7 @@ public abstract class MyBatisUtils {
      * @param configResource the resource of MyBatis Configuration
      * @param environment    the environment
      * @return non-null
-     * @throws IOException
+     * @throws IOException if the configuration resource cannot be read
      */
     @Nonnull
     public static Configuration getConfiguration(String configResource, String environment) throws IOException {
@@ -115,7 +115,7 @@ public abstract class MyBatisUtils {
      * @param environment    the environment
      * @param properties     the properties
      * @return non-null
-     * @throws IOException
+     * @throws IOException if the configuration resource cannot be read
      */
     @Nonnull
     public static Configuration getConfiguration(String configResource, String environment, Properties properties) throws IOException {
@@ -163,7 +163,6 @@ public abstract class MyBatisUtils {
      *
      * @param configuration {@link Configuration}
      * @return non-null
-     * @throws IOException
      */
     @Nonnull
     public static SqlSessionFactory buildSqlSessionFactory(Configuration configuration) {
@@ -221,8 +220,8 @@ public abstract class MyBatisUtils {
      *
      * @param dataSource     {@link DataSource}
      * @param scriptResource the resource of Script
-     * @throws SQLException
-     * @throws IOException
+     * @throws SQLException if a database access error occurs
+     * @throws IOException if the script resource cannot be read
      */
     public static void runScript(DataSource dataSource, String scriptResource) throws IOException, SQLException {
         try (Connection connection = dataSource.getConnection()) {
@@ -240,7 +239,7 @@ public abstract class MyBatisUtils {
      *
      * @param runner   {@link ScriptRunner}
      * @param resource the resource of Script
-     * @throws IOException
+     * @throws IOException if an I/O error occurs
      */
     public static void runScript(ScriptRunner runner, String resource) throws IOException {
         try (Reader reader = getResourceAsReader(resource)) {
@@ -253,7 +252,7 @@ public abstract class MyBatisUtils {
      *
      * @param configuration {@link Configuration}
      * @param consumer      {@link ThrowableConsumer} of {@link Executor}
-     * @throws Throwable
+     * @throws Throwable if the consumer throws an exception
      */
     public static void doInExecutor(Configuration configuration, ThrowableConsumer<Executor> consumer) throws Throwable {
         doInConnection(configuration, connection -> {
@@ -271,9 +270,9 @@ public abstract class MyBatisUtils {
      *
      * @param configuration {@link Configuration}
      * @param consumer      {@link ThrowableConsumer} of {@link Connection}
-     * @throws Throwable
+     * @throws Throwable if the consumer throws an exception
      */
-    public static <M> void doInConnection(Configuration configuration, ThrowableConsumer<Connection> consumer) throws Throwable {
+    public static void doInConnection(Configuration configuration, ThrowableConsumer<Connection> consumer) throws Throwable {
         doInSqlSession(configuration, sqlSession -> {
             Connection connection = sqlSession.getConnection();
             try {
@@ -289,7 +288,7 @@ public abstract class MyBatisUtils {
      *
      * @param configuration {@link Configuration}
      * @param consumer      {@link ThrowableConsumer} of {@link SqlSession}
-     * @throws Throwable
+     * @throws Throwable if the consumer throws an exception
      */
     public static void doInSqlSession(Configuration configuration, ThrowableConsumer<SqlSession> consumer) throws Throwable {
         try (SqlSession sqlSession = openSession(configuration)) {

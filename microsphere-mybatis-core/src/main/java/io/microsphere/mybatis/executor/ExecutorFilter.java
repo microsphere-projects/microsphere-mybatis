@@ -66,7 +66,7 @@ import java.util.List;
  *   configuration.addInterceptor(interceptor);
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Executor
  * @since 1.0.0
  */
@@ -78,15 +78,15 @@ public interface ExecutorFilter extends Prioritized {
      * @param ms        {@link MappedStatement}
      * @param parameter the parameter of {@link MappedStatement}
      * @param chain     {@link ExecutorFilterChain}
-     * @return
-     * @throws SQLException
+     * @return the number of rows affected
+     * @throws SQLException if the update fails
      */
     default int update(MappedStatement ms, Object parameter, ExecutorFilterChain chain) throws SQLException {
         return chain.update(ms, parameter);
     }
 
     /**
-     * Filer {@link Executor#query(MappedStatement, Object, RowBounds, ResultHandler, CacheKey, BoundSql)}
+     * Filter {@link Executor#query(MappedStatement, Object, RowBounds, ResultHandler, CacheKey, BoundSql)}
      *
      * @param ms            {@link MappedStatement}
      * @param parameter     the parameter of {@link MappedStatement}
@@ -96,8 +96,8 @@ public interface ExecutorFilter extends Prioritized {
      * @param boundSql      {@link BoundSql}
      * @param chain         {@link ExecutorFilterChain}
      * @param <E>           the type of multiple elements
-     * @return
-     * @throws SQLException
+     * @return the result list
+     * @throws SQLException if the query fails
      */
     default <E> List<E> query(MappedStatement ms, Object parameter, RowBounds rowBounds, ResultHandler resultHandler,
                               CacheKey cacheKey, BoundSql boundSql, ExecutorFilterChain chain) throws SQLException {
@@ -113,8 +113,8 @@ public interface ExecutorFilter extends Prioritized {
      * @param resultHandler {@link ResultHandler}
      * @param chain         {@link ExecutorFilterChain}
      * @param <E>           the type of multiple elements
-     * @return
-     * @throws SQLException
+     * @return the result list
+     * @throws SQLException if the query fails
      */
     default <E> List<E> query(MappedStatement ms, Object parameter, RowBounds rowBounds, ResultHandler resultHandler,
                               ExecutorFilterChain chain) throws SQLException {
@@ -129,8 +129,8 @@ public interface ExecutorFilter extends Prioritized {
      * @param rowBounds {@link RowBounds}
      * @param chain     {@link ExecutorFilterChain}
      * @param <E>       the type of multiple elements
-     * @return
-     * @throws SQLException
+     * @return the {@link Cursor}
+     * @throws SQLException if the query fails
      */
     default <E> Cursor<E> queryCursor(MappedStatement ms, Object parameter, RowBounds rowBounds,
                                       ExecutorFilterChain chain) throws SQLException {
@@ -140,9 +140,9 @@ public interface ExecutorFilter extends Prioritized {
     /**
      * Filter {@link Executor#commit(boolean)}
      *
-     * @param required
+     * @param required {@code true} if the commit must be performed
      * @param chain    {@link ExecutorFilterChain}
-     * @throws SQLException
+     * @throws SQLException if the commit fails
      */
     default void commit(boolean required, ExecutorFilterChain chain) throws SQLException {
         chain.commit(required);
@@ -151,9 +151,9 @@ public interface ExecutorFilter extends Prioritized {
     /**
      * Filter {@link Executor#rollback(boolean)}
      *
-     * @param required
+     * @param required {@code true} if the rollback must be performed
      * @param chain    {@link ExecutorFilterChain}
-     * @throws SQLException
+     * @throws SQLException if the rollback fails
      */
     default void rollback(boolean required, ExecutorFilterChain chain) throws SQLException {
         chain.rollback(required);
@@ -167,7 +167,7 @@ public interface ExecutorFilter extends Prioritized {
      * @param rowBounds {@link RowBounds}
      * @param boundSql  {@link BoundSql}
      * @param chain     {@link ExecutorFilterChain}
-     * @return
+     * @return the {@link CacheKey}
      */
     default CacheKey createCacheKey(MappedStatement ms, Object parameter, RowBounds rowBounds, BoundSql boundSql,
                                     ExecutorFilterChain chain) {
@@ -178,10 +178,10 @@ public interface ExecutorFilter extends Prioritized {
      * Filter {@link Executor#deferLoad(MappedStatement, MetaObject, String, CacheKey, Class)}
      *
      * @param ms           {@link MappedStatement}
-     * @param resultObject
-     * @param property
-     * @param key
-     * @param targetType
+     * @param resultObject {@link MetaObject}
+     * @param property     the property name
+     * @param key          {@link CacheKey}
+     * @param targetType   the target type
      * @param chain        {@link ExecutorFilterChain}
      */
     default void deferLoad(MappedStatement ms, MetaObject resultObject, String property, CacheKey key, Class<?> targetType,
@@ -193,7 +193,7 @@ public interface ExecutorFilter extends Prioritized {
      * Filter {@link Executor#getTransaction()}
      *
      * @param chain {@link ExecutorFilterChain}
-     * @return
+     * @return the current {@link Transaction}
      */
     default Transaction getTransaction(ExecutorFilterChain chain) {
         return chain.getTransaction();

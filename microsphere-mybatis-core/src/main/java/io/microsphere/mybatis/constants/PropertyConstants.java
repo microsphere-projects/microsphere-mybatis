@@ -44,17 +44,17 @@ import static io.microsphere.constants.SymbolConstants.DOT;
 public interface PropertyConstants {
 
     /**
-     * The property Name prefix of Microsphere MyBatis: "microsphere.mybatis"
+     * The property name prefix of Microsphere MyBatis: "microsphere.mybatis"
      */
     String MICROSPHERE_MYBATIS_PROPERTY_NAME_PREFIX = MICROSPHERE_PROPERTY_NAME_PREFIX + "mybatis";
 
     /**
-     * The String presentation on default value of property name of Microsphere MyBatis enalbed : "true"
+     * The string presentation of the default value of the Microsphere MyBatis enabled property : "true"
      */
     String DEFAULT_MICROSPHERE_MYBATIS_ENABLED = "true";
 
     /**
-     * The property name of Microsphere MyBatis enalbed : "microsphere.mybatis.enabled"
+     * The property name of the Microsphere MyBatis enabled property : "microsphere.mybatis.enabled"
      */
     @ConfigurationProperty(
             type = boolean.class,

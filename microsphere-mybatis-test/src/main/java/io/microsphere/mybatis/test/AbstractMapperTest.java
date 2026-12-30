@@ -31,9 +31,9 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
- * Abstract Test for Mybatis Mapper
+ * Abstract Test for MyBatis Mapper
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see #testMapper()
  * @since 1.0.0
  */

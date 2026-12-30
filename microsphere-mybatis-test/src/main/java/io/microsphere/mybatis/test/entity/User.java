@@ -19,10 +19,11 @@ package io.microsphere.mybatis.test.entity;
 import java.io.Serializable;
 import java.util.Objects;
 
+
 /**
  * User
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class User implements Serializable {

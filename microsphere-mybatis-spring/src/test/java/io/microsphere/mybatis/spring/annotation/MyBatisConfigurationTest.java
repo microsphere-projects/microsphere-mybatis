@@ -34,8 +34,8 @@ import org.junit.jupiter.api.Test;
 import java.util.function.Supplier;
 
 import static io.microsphere.collection.Sets.ofSet;
-import static io.microsphere.mybatis.spring.annotation.MyBatisBeanDefinitionRegistrar.stringArrayToProperties;
-import static io.microsphere.mybatis.spring.annotation.MyBatisConfigurationBeanDefintionRegistrar.CONFIGURATION_BEAN_NAME;
+import static io.microsphere.mybatis.spring.annotation.MyBatisImportBeanDefinitionRegistrar.stringArrayToProperties;
+import static io.microsphere.mybatis.spring.annotation.MyBatisConfigurationBeanDefinitionRegistrar.CONFIGURATION_BEAN_NAME;
 import static io.microsphere.spring.test.util.SpringTestUtils.testInSpringContainer;
 import static io.microsphere.util.StringUtils.EMPTY_STRING;
 import static org.apache.ibatis.mapping.ResultSetType.DEFAULT;

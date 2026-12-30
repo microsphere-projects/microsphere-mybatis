@@ -72,14 +72,14 @@ import java.util.List;
  *   configuration.addInterceptor(plugin);
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Executor
  * @since 1.0.0
  */
 public interface ExecutorInterceptor extends Prioritized {
 
     /**
-     * Callback before execute {@link Executor#update(MappedStatement, Object)}
+     * Callback before executing {@link Executor#update(MappedStatement, Object)}
      *
      * @param context   {@link InterceptorContext}
      * @param ms        {@link MappedStatement}
@@ -89,20 +89,20 @@ public interface ExecutorInterceptor extends Prioritized {
     }
 
     /**
-     * Callback after execute {@link Executor#update(MappedStatement, Object)}
+     * Callback after executing {@link Executor#update(MappedStatement, Object)}
      *
      * @param context   {@link InterceptorContext}
      * @param ms        {@link MappedStatement}
      * @param parameter the parameter object
      * @param result    (optional) the result of {@link Executor#update(MappedStatement, Object)}
-     * @param failure   (optional) the {@link SQLException} if occurred
+     * @param failure   (optional) the {@link SQLException} if an error occurred
      */
     default void afterUpdate(InterceptorContext<Executor> context, MappedStatement ms, Object parameter,
                              @Nullable Integer result, @Nullable SQLException failure) {
     }
 
     /**
-     * Callback before execute {@link Executor#query(MappedStatement, Object, RowBounds, ResultHandler)} or
+     * Callback before executing {@link Executor#query(MappedStatement, Object, RowBounds, ResultHandler)} or
      * {@link Executor#query(MappedStatement, Object, RowBounds, ResultHandler, CacheKey, BoundSql)}
      *
      * @param context       {@link InterceptorContext}
@@ -118,7 +118,7 @@ public interface ExecutorInterceptor extends Prioritized {
     }
 
     /**
-     * Callback after execute {@link Executor#query(MappedStatement, Object, RowBounds, ResultHandler)} or
+     * Callback after executing {@link Executor#query(MappedStatement, Object, RowBounds, ResultHandler)} or
      * {@link Executor#query(MappedStatement, Object, RowBounds, ResultHandler, CacheKey, BoundSql)}
      *
      * @param context       {@link InterceptorContext}
@@ -130,7 +130,7 @@ public interface ExecutorInterceptor extends Prioritized {
      * @param boundSql      (optional) {@link BoundSql}
      * @param result        (optional) the result of {@link Executor#query(MappedStatement, Object, RowBounds, ResultHandler)} or
      *                      {@link Executor#query(MappedStatement, Object, RowBounds, ResultHandler, CacheKey, BoundSql)}
-     * @param failure       (optional) the {@link SQLException} if occurred
+     * @param failure       (optional) the {@link SQLException} if an error occurred
      * @param <E>           the type of result
      */
     default <E> void afterQuery(InterceptorContext<Executor> context, MappedStatement ms, Object parameter,
@@ -139,7 +139,7 @@ public interface ExecutorInterceptor extends Prioritized {
     }
 
     /**
-     * Callback before execute {@link Executor#queryCursor(MappedStatement, Object, RowBounds)}
+     * Callback before executing {@link Executor#queryCursor(MappedStatement, Object, RowBounds)}
      *
      * @param context   {@link InterceptorContext}
      * @param ms        {@link MappedStatement}
@@ -150,15 +150,14 @@ public interface ExecutorInterceptor extends Prioritized {
     }
 
     /**
-     * Callback after execute {@link Executor#queryCursor(MappedStatement, Object, RowBounds)}
+     * Callback after executing {@link Executor#queryCursor(MappedStatement, Object, RowBounds)}
      *
      * @param context   {@link InterceptorContext}
      * @param ms        {@link MappedStatement}
      * @param parameter the parameter object
      * @param rowBounds {@link RowBounds}
-     * @param result    (optional) the result of {@link Executor#query(MappedStatement, Object, RowBounds, ResultHandler)} or
-     *                  {@link Executor#query(MappedStatement, Object, RowBounds, ResultHandler, CacheKey, BoundSql)}
-     * @param failure   (optional) the {@link SQLException} if occurred
+     * @param result    (optional) the result of {@link Executor#queryCursor(MappedStatement, Object, RowBounds)}
+     * @param failure   (optional) the {@link SQLException} if an error occurred
      * @param <E>       the type of result
      */
     default <E> void afterQueryCursor(InterceptorContext<Executor> context, MappedStatement ms, Object parameter,
@@ -166,47 +165,47 @@ public interface ExecutorInterceptor extends Prioritized {
     }
 
     /**
-     * Callback before execute {@link Executor#commit(boolean)}
+     * Callback before executing {@link Executor#commit(boolean)}
      *
      * @param context  {@link InterceptorContext}
-     * @param required <code>true</code> means the transaction will be {@link Transaction#commit() committed} really,
+     * @param required <code>true</code> means the transaction will be {@link Transaction#commit() committed},
      *                 otherwise ignored
      */
     default void beforeCommit(InterceptorContext<Executor> context, boolean required) {
     }
 
     /**
-     * Callback after execute {@link Executor#commit(boolean)}
+     * Callback after executing {@link Executor#commit(boolean)}
      *
      * @param context  {@link InterceptorContext}
-     * @param required <code>true</code> means the transaction will be {@link Transaction#commit() committed} really,
+     * @param required <code>true</code> means the transaction will be {@link Transaction#commit() committed},
      *                 otherwise ignored
-     * @param failure  (optional) the {@link SQLException} if occurred
+     * @param failure  (optional) the {@link SQLException} if an error occurred
      */
     default void afterCommit(InterceptorContext<Executor> context, boolean required, @Nullable SQLException failure) {
     }
 
     /**
-     * Callback before execute {@link Executor#rollback(boolean)}
+     * Callback before executing {@link Executor#rollback(boolean)}
      *
      * @param context  {@link InterceptorContext}
-     * @param required <code>true</code> means the transaction will be {@link Transaction#rollback() rollback}, otherwise ignored
+     * @param required <code>true</code> means the transaction will be {@link Transaction#rollback() rolled back}, otherwise ignored
      */
     default void beforeRollback(InterceptorContext<Executor> context, boolean required) {
     }
 
     /**
-     * Callback after execute {@link Executor#rollback(boolean)}
+     * Callback after executing {@link Executor#rollback(boolean)}
      *
      * @param context  {@link InterceptorContext}
-     * @param required <code>true</code> means the transaction will be {@link Transaction#rollback() rollback}, otherwise ignored
-     * @param failure  (optional) the {@link SQLException} if occurred
+     * @param required <code>true</code> means the transaction will be {@link Transaction#rollback() rolled back}, otherwise ignored
+     * @param failure  (optional) the {@link SQLException} if an error occurred
      */
     default void afterRollback(InterceptorContext<Executor> context, boolean required, @Nullable SQLException failure) {
     }
 
     /**
-     * Callback before execute {@link Executor#getTransaction()}
+     * Callback before executing {@link Executor#getTransaction()}
      *
      * @param context {@link InterceptorContext}
      */
@@ -214,16 +213,16 @@ public interface ExecutorInterceptor extends Prioritized {
     }
 
     /**
-     * Callback after execute {@link Executor#getTransaction()}
+     * Callback after executing {@link Executor#getTransaction()}
      *
      * @param context {@link InterceptorContext}
-     * @param failure (optional) the {@link Throwable} occurred when the transaction was gotten
+     * @param failure (optional) the {@link Throwable} occurred when the transaction was obtained
      */
     default void afterGetTransaction(InterceptorContext<Executor> context, @Nullable Throwable failure) {
     }
 
     /**
-     * Callback before execute {@link Executor#createCacheKey(MappedStatement, Object, RowBounds, BoundSql)}
+     * Callback before executing {@link Executor#createCacheKey(MappedStatement, Object, RowBounds, BoundSql)}
      *
      * @param context   {@link InterceptorContext}
      * @param ms        {@link MappedStatement}
@@ -236,7 +235,7 @@ public interface ExecutorInterceptor extends Prioritized {
     }
 
     /**
-     * Callback after execute {@link Executor#createCacheKey(MappedStatement, Object, RowBounds, BoundSql)}
+     * Callback after executing {@link Executor#createCacheKey(MappedStatement, Object, RowBounds, BoundSql)}
      *
      * @param context   {@link InterceptorContext}
      * @param ms        {@link MappedStatement}
@@ -251,12 +250,12 @@ public interface ExecutorInterceptor extends Prioritized {
     }
 
     /**
-     * Callback before execute {@link Executor#deferLoad(MappedStatement, MetaObject, String, CacheKey, Class)}
+     * Callback before executing {@link Executor#deferLoad(MappedStatement, MetaObject, String, CacheKey, Class)}
      *
      * @param context      {@link InterceptorContext}
      * @param ms           {@link MappedStatement}
      * @param resultObject {@link MetaObject}
-     * @param property     {@link RowBounds}
+     * @param property     the property name
      * @param key          {@link CacheKey}
      * @param targetType   the target type
      */
@@ -264,34 +263,34 @@ public interface ExecutorInterceptor extends Prioritized {
     }
 
     /**
-     * Callback after execute {@link Executor#deferLoad(MappedStatement, MetaObject, String, CacheKey, Class)}
+     * Callback after executing {@link Executor#deferLoad(MappedStatement, MetaObject, String, CacheKey, Class)}
      *
      * @param context      {@link InterceptorContext}
      * @param ms           {@link MappedStatement}
      * @param resultObject {@link MetaObject}
-     * @param property     {@link RowBounds}
+     * @param property     the property name
      * @param key          {@link CacheKey}
      * @param targetType   the target type
-     * @param failure      (optional) the {@link Throwable} occurred if the cache key was created
+     * @param failure      (optional) the {@link Throwable} occurred when the lazy loading was deferred
      */
     default void afterDeferLoad(InterceptorContext<Executor> context, MappedStatement ms, MetaObject resultObject,
                                 String property, CacheKey key, Class<?> targetType, @Nullable Throwable failure) {
     }
 
     /**
-     * Callback before execute {@link Executor#close(boolean)}
+     * Callback before executing {@link Executor#close(boolean)}
      *
      * @param context       {@link InterceptorContext}
-     * @param forceRollback <code>true</code> means the transaction will be {@link Transaction#rollback() rollback}
+     * @param forceRollback <code>true</code> means the transaction will be {@link Transaction#rollback() rolled back}
      */
     default void beforeClose(InterceptorContext<Executor> context, boolean forceRollback) {
     }
 
     /**
-     * Callback after execute {@link Executor#close(boolean)}
+     * Callback after executing {@link Executor#close(boolean)}
      *
      * @param context       {@link InterceptorContext}
-     * @param forceRollback <code>true</code> means the transaction will be {@link Transaction#rollback() rollback}
+     * @param forceRollback <code>true</code> means the transaction will be {@link Transaction#rollback() rolled back}
      */
     default void afterClose(InterceptorContext<Executor> context, boolean forceRollback) {
     }

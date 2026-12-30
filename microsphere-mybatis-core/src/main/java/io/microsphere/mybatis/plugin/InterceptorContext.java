@@ -51,7 +51,7 @@ import static java.util.Collections.unmodifiableMap;
  * }</pre>
  *
  * @param <T> the type of intercepted target, e.g: {@link Executor}
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Interceptor
  * @since 1.0.0
  */
@@ -116,6 +116,7 @@ public class InterceptorContext<T> {
      * Set the start time of the execution.
      *
      * @param startTime the start time of the execution
+     * @return {@link InterceptorContext}
      */
     public InterceptorContext setStartTime(Long startTime) {
         this.startTime = startTime;
@@ -125,7 +126,7 @@ public class InterceptorContext<T> {
     /**
      * Get the start time of the execution.
      *
-     * @return <code>null</code> if {@link #setStartTime(Long)} method will be invoked
+     * @return <code>null</code> if {@link #setStartTime(Long)} method was not invoked
      */
     @Nullable
     public Long getStartTime() {

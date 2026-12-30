@@ -38,7 +38,7 @@ import static io.microsphere.mybatis.util.MyBatisUtils.loadProperties;
 import static io.microsphere.mybatis.util.MyBatisUtils.runScript;
 
 /**
- * The constants interface of MyBatis Test.
+ * The utility class for MyBatis test.
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
@@ -94,7 +94,7 @@ public abstract class MyBatisTestUtils {
      * Load Default MyBatis Properties
      *
      * @return non-null
-     * @throws IOException
+     * @throws IOException if the resource cannot be read
      */
     @Nonnull
     public static Properties loadDefaultProperties() throws IOException {
@@ -105,7 +105,7 @@ public abstract class MyBatisTestUtils {
      * Get Default MyBatis Configuration
      *
      * @return non-null
-     * @throws IOException
+     * @throws IOException if the resource cannot be read
      */
     @Nonnull
     public static Configuration getDefaultConfiguration() throws IOException {
@@ -116,7 +116,7 @@ public abstract class MyBatisTestUtils {
      * Get Default MyBatis DataSource
      *
      * @return non-null
-     * @throws IOException
+     * @throws IOException if the resource cannot be read
      */
     @Nonnull
     public static DataSource getDefaultDataSource() throws IOException {
@@ -127,7 +127,7 @@ public abstract class MyBatisTestUtils {
      * Get Default MyBatis Environment
      *
      * @return non-null
-     * @throws IOException
+     * @throws IOException if the resource cannot be read
      */
     @Nonnull
     public static Environment getDefaultEnvironment() throws IOException {
@@ -138,7 +138,7 @@ public abstract class MyBatisTestUtils {
      * Build Default MyBatis SqlSessionFactory
      *
      * @return non-null
-     * @throws IOException
+     * @throws IOException if the resource cannot be read
      */
     @Nonnull
     public static SqlSessionFactory buildDefaultSqlSessionFactory() throws IOException {
@@ -149,8 +149,8 @@ public abstract class MyBatisTestUtils {
      * Run Create Database Script
      *
      * @param ds {@link DataSource}
-     * @throws SQLException
-     * @throws IOException
+     * @throws SQLException if a database access error occurs
+     * @throws IOException if the resource cannot be read
      */
     public static void runCreateDatabaseScript(DataSource ds) throws SQLException, IOException {
         runScript(ds, INIT_DB_SCRIPT_RESOURCE_NAME);
@@ -160,8 +160,8 @@ public abstract class MyBatisTestUtils {
      * Run Destroy Database Script
      *
      * @param ds {@link DataSource}
-     * @throws SQLException
-     * @throws IOException
+     * @throws SQLException if a database access error occurs
+     * @throws IOException if the resource cannot be read
      */
     public static void runDestroyDatabaseScript(DataSource ds) throws SQLException, IOException {
         runScript(ds, DESTROY_DB_SCRIPT_RESOURCE_NAME);

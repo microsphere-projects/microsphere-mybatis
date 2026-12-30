@@ -47,8 +47,10 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * }
  * }</pre>
  *
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ConditionalOnMyBatisEnabled
  * @see org.springframework.boot.autoconfigure.condition.ConditionalOnClass
+ * @since 1.0.0
  */
 @Target(TYPE)
 @Retention(RUNTIME)
@@ -56,7 +58,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @ConditionalOnMyBatisEnabled
 @ConditionalOnClass(name = {
         "org.apache.ibatis.session.SqlSession",                     // MyBatis Core API
-        "org.apache.ibatis.session.SqlSessionFactory"               // MyBatis Spring API
+        "org.apache.ibatis.session.SqlSessionFactory"               // MyBatis Core API
 })
 public @interface ConditionalOnMyBatisAvailable {
 }

@@ -129,7 +129,7 @@ static class MapperConfig2 {
         "jdbc.driver = org.h2.Driver",
         "jdbc.url = jdbc:h2:mem:test_mem"
 })
-static class ConfigurationPropetiesConfig {
+static class ConfigurationPropertiesConfig {
 }
 ```
 

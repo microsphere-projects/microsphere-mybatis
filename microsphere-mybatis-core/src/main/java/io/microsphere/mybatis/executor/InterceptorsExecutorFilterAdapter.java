@@ -19,7 +19,6 @@ package io.microsphere.mybatis.executor;
 import io.microsphere.annotation.Nullable;
 import io.microsphere.logging.Logger;
 import io.microsphere.mybatis.plugin.InterceptorContext;
-import io.microsphere.util.PriorityComparator;
 import org.apache.ibatis.cache.CacheKey;
 import org.apache.ibatis.cursor.Cursor;
 import org.apache.ibatis.executor.Executor;
@@ -39,6 +38,7 @@ import static io.microsphere.util.ArrayUtils.length;
 import static io.microsphere.util.Assert.assertNoNullElements;
 import static io.microsphere.util.Assert.assertNotEmpty;
 import static io.microsphere.util.ClassUtils.getTypeName;
+import static io.microsphere.util.PriorityComparator.INSTANCE;
 import static java.util.Arrays.sort;
 
 /**
@@ -57,7 +57,7 @@ import static java.util.Arrays.sort;
  *   configuration.addInterceptor(interceptor);
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ExecutorInterceptor
  * @see ExecutorFilter
  * @since 1.0.0
@@ -85,7 +85,7 @@ public class InterceptorsExecutorFilterAdapter implements ExecutorFilter {
         this.executorInterceptorsCount = length(executorInterceptors);
 
         // sort by its priority
-        sort(this.executorInterceptors, PriorityComparator.INSTANCE);
+        sort(this.executorInterceptors, INSTANCE);
     }
 
     @Override

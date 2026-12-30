@@ -74,7 +74,7 @@ abstract class MyBatisImportBeanDefinitionRegistrar<A extends Annotation> extend
      *
      * <h3>Example Usage</h3>
      * <pre>{@code
-     *   Properties props = MyBatisBeanDefinitionRegistrar.stringArrayToProperties(new String[]{
+     *   Properties props = MyBatisImportBeanDefinitionRegistrar.stringArrayToProperties(new String[]{
      *       "jdbc.driver = org.h2.Driver",
      *       "jdbc.url    = jdbc:h2:mem:test"
      *   });
@@ -157,7 +157,7 @@ abstract class MyBatisImportBeanDefinitionRegistrar<A extends Annotation> extend
 
         int length = length(beanNames);
         if (length == 0) {
-            logger.debug("No Spring Bean was speicified by the attribute[name : '{}']", attributeName);
+            logger.debug("No Spring Bean was specified by the attribute[name : '{}']", attributeName);
         } else {
             for (int i = 0; i < length; i++) {
                 String beanName = beanNames[i];
@@ -177,7 +177,7 @@ abstract class MyBatisImportBeanDefinitionRegistrar<A extends Annotation> extend
      */
     void setBeanReferencePropertyValue(BeanDefinitionBuilder builder, String attributeName, String beanName, Class<?> beanType) {
         if (isBlank(beanName)) {
-            logger.trace("No Spring Bean[{}] was speicified by the attribute[name : '{}']", beanType, attributeName);
+            logger.trace("No Spring Bean[{}] was specified by the attribute[name : '{}']", beanType, attributeName);
         } else if (WILDCARD.equals(beanName)) {
             String targetBeanName = findTargetBeanName(beanType);
             setBeanReferencePropertyValue(builder, attributeName, targetBeanName, beanType);
@@ -248,7 +248,7 @@ abstract class MyBatisImportBeanDefinitionRegistrar<A extends Annotation> extend
     void setPropertyValue(BeanDefinitionBuilder builder, AnnotationAttributes attributes, String attributeName, Object defaultValue) {
         Object value = attributes.get(attributeName);
         if (Objects.equals(defaultValue, value)) {
-            logger.trace("Default property value[{}] will ignored the attribute[name : '{}']", defaultValue, attributeName);
+            logger.trace("Default property value[{}] will ignore the attribute[name : '{}']", defaultValue, attributeName);
             return;
         }
         setPropertyValue(builder, attributeName, value);
