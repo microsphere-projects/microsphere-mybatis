@@ -85,7 +85,7 @@ public @interface MyBatisConfiguration {
     /**
      * Globally enables or disables any caches configured in any mapper under this configuration.
      *
-     * @return <code>true</code> as default.
+     * @return {@code true} as default.
      * @see Configuration#setCacheEnabled(boolean)
      */
     boolean cacheEnabled() default true;
@@ -94,7 +94,7 @@ public @interface MyBatisConfiguration {
      * Globally enables or disables lazy loading. When enabled, all relations will be lazily loaded. This value can be
      * superseded for a specific relation by using the fetchType attribute on it.
      *
-     * @return <code>false</code> as default.
+     * @return {@code false} as default.
      * @see Configuration#setLazyLoadingEnabled(boolean)
      */
     boolean lazyLoadingEnabled() default false;
@@ -103,7 +103,7 @@ public @interface MyBatisConfiguration {
      * When enabled, any method call will load all the lazy properties of the object. Otherwise, each property is loaded
      * on demand (see also lazyLoadTriggerMethods).
      *
-     * @return <code>false</code> as default.
+     * @return {@code false} as default.
      * @see Configuration#setAggressiveLazyLoading(boolean)
      */
     boolean aggressiveLazyLoading() default false;
@@ -111,7 +111,7 @@ public @interface MyBatisConfiguration {
     /**
      * Allows or disallows multiple ResultSets to be returned from a single statement (compatible driver required).
      *
-     * @return <code>true</code> as default.
+     * @return {@code true} as default.
      * @see Configuration#setMultipleResultSetsEnabled(boolean)
      * @deprecated
      */
@@ -122,7 +122,7 @@ public @interface MyBatisConfiguration {
      * Uses the column label instead of the column name. Different drivers behave differently in this respect. Refer to
      * the driver documentation, or test out both modes to determine how your driver behaves.
      *
-     * @return <code>true</code> as default.
+     * @return {@code true} as default.
      * @see Configuration#setUseColumnLabel(boolean)
      */
     boolean useColumnLabel() default true;
@@ -131,7 +131,7 @@ public @interface MyBatisConfiguration {
      * Allows JDBC support for generated keys. A compatible driver is required. This setting forces generated keys to be
      * used if set to true, as some drivers deny compatibility but still work (e.g. Derby).
      *
-     * @return <code>false</code> as default.
+     * @return {@code false} as default.
      * @see Configuration#setUseGeneratedKeys(boolean)
      */
     boolean useGeneratedKeys() default false;
@@ -167,7 +167,7 @@ public @interface MyBatisConfiguration {
     /**
      * Sets the number of seconds the driver will wait for a response from the database.
      *
-     * @return <code>-1</code> as default, indicates no timeout specified
+     * @return {@code -1} as default, indicates no timeout specified
      * @see Configuration#setDefaultStatementTimeout(Integer)
      */
     int defaultStatementTimeout() default -1;
@@ -176,7 +176,7 @@ public @interface MyBatisConfiguration {
      * Sets the driver a hint as to control fetching size for return results. This parameter value can be overridden by a
      * query setting.
      *
-     * @return <code>-1</code> as default, indicates no fetch size specified
+     * @return {@code -1} as default, indicates no fetch size specified
      * @see Configuration#setDefaultFetchSize(Integer)
      * @since MyBatis 3.3.0
      */
@@ -194,7 +194,7 @@ public @interface MyBatisConfiguration {
     /**
      * Allows using RowBounds on nested statements. If allowed, set this to false.
      *
-     * @return <code>false</code> as default.
+     * @return {@code false} as default.
      * @see Configuration#setSafeRowBoundsEnabled(boolean)
      */
     boolean safeRowBoundsEnabled() default false;
@@ -202,7 +202,7 @@ public @interface MyBatisConfiguration {
     /**
      * Allows using ResultHandler on nested statements. If allowed, set this to false.
      *
-     * @return <code>true</code> as default.
+     * @return {@code true} as default.
      * @see Configuration#setSafeResultHandlerEnabled(boolean)
      */
     boolean safeResultHandlerEnabled() default true;
@@ -211,7 +211,7 @@ public @interface MyBatisConfiguration {
      * Enables automatic mapping from classic database column names A_COLUMN to camel case classic Java property names
      * aColumn.
      *
-     * @return <code>false</code> as default.
+     * @return {@code false} as default.
      * @see Configuration#setMapUnderscoreToCamelCase(boolean)
      */
     boolean mapUnderscoreToCamelCase() default false;
@@ -265,7 +265,7 @@ public @interface MyBatisConfiguration {
      * rely on Map.keySet() or null value initialization. Note primitives such as (int,boolean,etc.) will not be set to
      * null.
      *
-     * @return <code>false</code> as default.
+     * @return {@code false} as default.
      * @see Configuration#setCallSettersOnNulls(boolean)
      */
     boolean callSettersOnNulls() default false;
@@ -275,7 +275,7 @@ public @interface MyBatisConfiguration {
      * MyBatis returns an empty instance instead. Note that it is also applied to nested results (i.e. collection and
      * association).
      *
-     * @return <code>false</code> as default.
+     * @return {@code false} as default.
      * @see Configuration#setReturnInstanceForEmptyRow(boolean)
      */
     boolean returnInstanceForEmptyRow() default false;
@@ -317,7 +317,7 @@ public @interface MyBatisConfiguration {
      * Allow referencing statement parameters by their actual names declared in the method signature. To use this
      * feature, your project must be compiled in Java 8 with -parameters option.
      *
-     * @return <code>true</code> as default.
+     * @return {@code true} as default.
      * @see Configuration#setUseActualParamName(boolean)
      */
     boolean useActualParamName() default true;
@@ -335,7 +335,7 @@ public @interface MyBatisConfiguration {
     /**
      * Removes extra whitespace characters from the SQL. Note that this also affects literal strings in SQL.
      *
-     * @return <code>false</code> as default.
+     * @return {@code false} as default.
      * @see Configuration#setShrinkWhitespacesInSql(boolean)
      */
     boolean shrinkWhitespacesInSql() default false;
@@ -353,7 +353,7 @@ public @interface MyBatisConfiguration {
     /**
      * Specifies the default value of 'nullable' attribute on 'foreach' tag.
      *
-     * @return <code>false</code> as default.
+     * @return {@code false} as default.
      * @see Configuration#setNullableOnForEach(boolean)
      * @since MyBatis 3.5.9
      */
@@ -363,7 +363,7 @@ public @interface MyBatisConfiguration {
      * When applying constructor auto-mapping, argument name is used to search the column to map instead of relying on
      * the column order.
      *
-     * @return <code>false</code> as default.
+     * @return {@code false} as default.
      * @see Configuration#setArgNameBasedConstructorAutoMapping(boolean)
      */
     boolean argNameBasedConstructorAutoMapping() default false;

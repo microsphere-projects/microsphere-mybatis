@@ -333,7 +333,7 @@ public class ExecutorFilterChain {
     /**
      * Get the reference of {@link Interceptor#setProperties(Properties)}
      *
-     * @return <code>null</code> if {@link Interceptor#setProperties(Properties)} was not set
+     * @return {@code null} if {@link Interceptor#setProperties(Properties)} was not set
      */
     @Nullable
     public Properties getProperties() {

@@ -94,7 +94,7 @@ class MyBatisConfigurationBeanDefinitionRegistrar extends MyBatisImportBeanDefin
 
     BeanDefinition buildConfigurationBeanDefinition(AnnotationAttributes attributes) {
         BeanDefinitionBuilder builder = genericBeanDefinition(Configuration.class);
-        // Those property values need to convert
+        // These property values need to be converted
         // lazyLoadTriggerMethods String[] -> Set
         // proxyFactory Class -> Object
         // variables String[] -> Properties

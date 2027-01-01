@@ -105,7 +105,7 @@ public class InterceptorContext<T> {
     /**
      * Get the reference of {@link Interceptor#setProperties(Properties)}
      *
-     * @return <code>null</code> if {@link Interceptor#setProperties(Properties)} was not set
+     * @return {@code null} if {@link Interceptor#setProperties(Properties)} was not set
      */
     @Nullable
     public Properties getProperties() {
@@ -126,7 +126,7 @@ public class InterceptorContext<T> {
     /**
      * Get the start time of the execution.
      *
-     * @return <code>null</code> if {@link #setStartTime(Long)} method was not invoked
+     * @return {@code null} if {@link #setStartTime(Long)} method was not invoked
      */
     @Nullable
     public Long getStartTime() {
@@ -150,7 +150,7 @@ public class InterceptorContext<T> {
      * Check whether the attribute exists by name.
      *
      * @param name the attribute name
-     * @return <code>true</code> if exists, otherwise <code>false</code>
+     * @return {@code true} if exists, otherwise {@code false}
      */
     public boolean hasAttribute(String name) {
         Map<String, Object> attributes = getOrCreateAttributes();
@@ -161,7 +161,7 @@ public class InterceptorContext<T> {
      * Get the attribute value by name.
      *
      * @param name the attribute name
-     * @return the attribute value if found, otherwise <code>null</code>
+     * @return the attribute value if found, otherwise {@code null}
      */
     public <T> T getAttribute(String name) {
         Map<String, Object> attributes = getOrCreateAttributes();
@@ -173,7 +173,7 @@ public class InterceptorContext<T> {
      *
      * @param name         the attribute name
      * @param defaultValue the default value of attribute
-     * @return the attribute value if found, otherwise <code>defaultValue</code>
+     * @return the attribute value if found, otherwise {@code defaultValue}
      */
     public <T> T getAttribute(String name, T defaultValue) {
         Map<String, Object> attributes = getOrCreateAttributes();
@@ -184,7 +184,7 @@ public class InterceptorContext<T> {
      * Remove the attribute by name.
      *
      * @param name the attribute name
-     * @return the attribute value if removed, otherwise <code>null</code>
+     * @return the attribute value if removed, otherwise {@code null}
      */
     public <T> T removeAttribute(String name) {
         Map<String, Object> attributes = getOrCreateAttributes();
