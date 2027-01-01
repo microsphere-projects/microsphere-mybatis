@@ -22,6 +22,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Properties;
 
+import static java.lang.Long.valueOf;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -61,7 +62,7 @@ class InterceptorContextTest {
     @Test
     void testStartTimeOps() {
         assertSame(this.context, this.context.setStartTime(1L));
-        assertEquals(Long.valueOf(1L), this.context.getStartTime());
+        assertEquals(valueOf(1L), this.context.getStartTime());
     }
 
     @Test

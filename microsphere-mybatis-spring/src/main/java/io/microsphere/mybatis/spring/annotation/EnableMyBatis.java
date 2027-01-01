@@ -113,9 +113,9 @@ public @interface EnableMyBatis {
     String configLocation() default EMPTY_STRING;
 
     /**
-     * Indicates whether perform presence check of the MyBatis xml config file.
+     * Indicates whether to perform a presence check of the MyBatis XML config file.
      *
-     * @return <code>false</code> as default
+     * @return {@code false} as default
      */
     boolean checkConfigLocation() default false;
 
@@ -170,7 +170,7 @@ public @interface EnableMyBatis {
     Class<? extends VFS> vfs() default VFS.class;
 
     /**
-     * The default scripting language driver class. This feature requires to use together with mybatis-spring 2.0.2+.
+     * The default scripting language driver class. This feature requires mybatis-spring 2.0.2 or later.
      *
      * @return {@link LanguageDriver} as the default, indicates no {@link LanguageDriver} specified.
      * @see SqlSessionFactoryBean#setDefaultScriptingLanguageDriver(Class)
@@ -191,7 +191,7 @@ public @interface EnableMyBatis {
      * The properties from {@link #configurationProperties()} method will override the Spring {@link PropertySources}
      * if present.
      *
-     * @return <code>false</code> as default.
+     * @return {@code false} as default.
      * @see #configurationProperties()
      * @see PropertySources
      */

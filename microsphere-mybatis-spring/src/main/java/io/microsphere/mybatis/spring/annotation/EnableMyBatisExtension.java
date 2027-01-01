@@ -74,7 +74,7 @@ public @interface EnableMyBatisExtension {
 
     /**
      * Indicate whether the methods of MyBatis {@link Executor} should be intercepted.
-     * If <code>true</code>, {@link ExecutorFilter} and {@link ExecutorInterceptor} beans will be searched in the
+     * If {@code true}, {@link ExecutorFilter} and {@link ExecutorInterceptor} beans will be searched in the
      * specified {@link #sources() scopes}, and then be applied to the MyBatis {@link InterceptingExecutor}.
      *
      * @see Plugin

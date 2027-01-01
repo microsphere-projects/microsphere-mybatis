@@ -31,7 +31,6 @@ import java.util.Objects;
 import java.util.Properties;
 import java.util.StringJoiner;
 import java.util.function.Function;
-import java.util.stream.Stream;
 
 import static io.microsphere.constants.SeparatorConstants.LINE_SEPARATOR;
 import static io.microsphere.constants.SymbolConstants.EQUAL;
@@ -45,6 +44,7 @@ import static io.microsphere.util.Assert.assertTrue;
 import static io.microsphere.util.StringUtils.isBlank;
 import static io.microsphere.util.StringUtils.split;
 import static io.microsphere.util.StringUtils.trimAllWhitespace;
+import static java.util.stream.Stream.of;
 import static org.springframework.core.ResolvableType.forType;
 
 /**
@@ -215,7 +215,7 @@ abstract class MyBatisImportBeanDefinitionRegistrar<A extends Annotation> extend
         } else {
             ConfigurableListableBeanFactory beanFactory = getBeanFactory();
             // Find the name of primary bean
-            targetBeanName = Stream.of(beanNames).filter(beanName -> {
+            targetBeanName = of(beanNames).filter(beanName -> {
                         BeanDefinition beanDefinition = beanFactory.getBeanDefinition(beanName);
                         return beanDefinition.isPrimary();
                     })

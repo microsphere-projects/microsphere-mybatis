@@ -168,7 +168,7 @@ public interface ExecutorInterceptor extends Prioritized {
      * Callback before executing {@link Executor#commit(boolean)}
      *
      * @param context  {@link InterceptorContext}
-     * @param required <code>true</code> means the transaction will be {@link Transaction#commit() committed},
+     * @param required {@code true} means the transaction will be {@link Transaction#commit() committed},
      *                 otherwise ignored
      */
     default void beforeCommit(InterceptorContext<Executor> context, boolean required) {
@@ -178,7 +178,7 @@ public interface ExecutorInterceptor extends Prioritized {
      * Callback after executing {@link Executor#commit(boolean)}
      *
      * @param context  {@link InterceptorContext}
-     * @param required <code>true</code> means the transaction will be {@link Transaction#commit() committed},
+     * @param required {@code true} means the transaction will be {@link Transaction#commit() committed},
      *                 otherwise ignored
      * @param failure  (optional) the {@link SQLException} if an error occurred
      */
@@ -189,7 +189,7 @@ public interface ExecutorInterceptor extends Prioritized {
      * Callback before executing {@link Executor#rollback(boolean)}
      *
      * @param context  {@link InterceptorContext}
-     * @param required <code>true</code> means the transaction will be {@link Transaction#rollback() rolled back}, otherwise ignored
+     * @param required {@code true} means the transaction will be {@link Transaction#rollback() rolled back}, otherwise ignored
      */
     default void beforeRollback(InterceptorContext<Executor> context, boolean required) {
     }
@@ -198,7 +198,7 @@ public interface ExecutorInterceptor extends Prioritized {
      * Callback after executing {@link Executor#rollback(boolean)}
      *
      * @param context  {@link InterceptorContext}
-     * @param required <code>true</code> means the transaction will be {@link Transaction#rollback() rolled back}, otherwise ignored
+     * @param required {@code true} means the transaction will be {@link Transaction#rollback() rolled back}, otherwise ignored
      * @param failure  (optional) the {@link SQLException} if an error occurred
      */
     default void afterRollback(InterceptorContext<Executor> context, boolean required, @Nullable SQLException failure) {
@@ -281,7 +281,7 @@ public interface ExecutorInterceptor extends Prioritized {
      * Callback before executing {@link Executor#close(boolean)}
      *
      * @param context       {@link InterceptorContext}
-     * @param forceRollback <code>true</code> means the transaction will be {@link Transaction#rollback() rolled back}
+     * @param forceRollback {@code true} means the transaction will be {@link Transaction#rollback() rolled back}
      */
     default void beforeClose(InterceptorContext<Executor> context, boolean forceRollback) {
     }
@@ -290,7 +290,7 @@ public interface ExecutorInterceptor extends Prioritized {
      * Callback after executing {@link Executor#close(boolean)}
      *
      * @param context       {@link InterceptorContext}
-     * @param forceRollback <code>true</code> means the transaction will be {@link Transaction#rollback() rolled back}
+     * @param forceRollback {@code true} means the transaction will be {@link Transaction#rollback() rolled back}
      */
     default void afterClose(InterceptorContext<Executor> context, boolean forceRollback) {
     }
