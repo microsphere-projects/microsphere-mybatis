@@ -23,6 +23,7 @@ import org.apache.ibatis.mapping.MappedStatement;
 
 import java.sql.SQLException;
 
+import static java.lang.System.currentTimeMillis;
 import static java.util.Collections.emptyMap;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -46,7 +47,7 @@ public class TestInterceptorContextExecutorInterceptor implements ExecutorInterc
         assertSame(emptyMap(), context.getAttributes());
         assertNotNull(context.getProperties());
         context.setAttribute(ATTRIBUTE_NAME, context.getTarget());
-        context.setStartTime(System.currentTimeMillis());
+        context.setStartTime(currentTimeMillis());
     }
 
     @Override
@@ -61,6 +62,6 @@ public class TestInterceptorContextExecutorInterceptor implements ExecutorInterc
             assertEquals(value, context.removeAttribute(ATTRIBUTE_NAME));
             assertSame(context, context.removeAttributes());
         }
-        assertTrue(System.currentTimeMillis() >= context.getStartTime());
+        assertTrue(currentTimeMillis() >= context.getStartTime());
     }
 }

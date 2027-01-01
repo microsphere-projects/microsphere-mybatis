@@ -128,7 +128,7 @@ public abstract class Plugins {
      * Get the {@link Plugin} from the specified proxy
      *
      * @param proxy the specified proxy
-     * @return <code>null</code> if the proxy is not a {@link Plugin}
+     * @return {@code null} if the proxy is not a {@link Plugin}
      */
     public static Plugin getPlugin(Object proxy) {
         if (proxy instanceof Proxy) {
